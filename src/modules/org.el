@@ -50,15 +50,6 @@
      '(("^-\\{5,\\}"  0 '(:inherit font-lock-comment-face))))
     (ignore-errors (heks-emacs-set-base-faces))))
 
-(use-package org-roam-ui
-  :ensure t
-  :after (org-roam)
-  :config
-  (setq org-roam-ui-sync-theme t
-        org-roam-ui-follow t
-        org-roam-ui-update-on-save t
-        org-roam-ui-open-on-start t))
-
 (use-package org-present :ensure t)
 
 (use-package org-auto-tangle
@@ -66,21 +57,19 @@
   :after (org)
   :hook ((org-mode . org-auto-tangle-mode)))
 
-(use-package org-roam
+;; Vulpea replaces Org-roam in this configuration.  It maintains its own
+;; database and does not require the previous graph database packages.
+(use-package vulpea
   :ensure t
-  :bind (("C-c n l" . org-roam-buffer-toggle)
-         ("C-c n f" . org-roam-node-find)
-         ("C-c n g" . org-roam-graph)
-         ("C-c n i" . org-roam-node-insert)
-         ("C-c n c" . org-roam-capture)
-         ("C-c n j" . org-roam-dailies-capture-today))
-  :init
-  (setq org-roam-directory (file-truename (string-replace "$HOME" "~" heks-emacs-notes-roam-dir))
-        org-roam-v2-ack t
-        org-roam-node-display-template (concat "$\{title:*} " (propertize "$\{tags:10}" 'face 'org-tag)))
+  :custom
+  (vulpea-db-sync-directories
+   (list (file-truename
+          (or heks-emacs-notes-roam-dir "~/org-files/"))))
   :config
-  (org-roam-db-autosync-mode)
-  (org-roam-setup))
+  (vulpea-db-autosync-mode +1)
+  :bind (("C-c n f" . vulpea-find)
+         ("C-c n i" . vulpea-insert)
+         ("C-c n c" . vulpea-capture)))
 
 (use-package ob-http :ensure t)
 
