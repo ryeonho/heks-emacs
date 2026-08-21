@@ -72,6 +72,15 @@ Feel free to ~setopt~ these:
           heks-emacs-ews-music-directory "~/Music")
 #+end_src
 
+The notes workflow uses Vulpea rather than Org-roam. The directory configured
+by ~heks-emacs-notes-roam-dir~ is synchronized by Vulpea, with
+~~/org-files/~ used as the fallback when no directory is configured.
+
+The main note commands are:
+- ~C-c n f~ (~vulpea-find~) find a note
+- ~C-c n i~ (~vulpea-insert~) insert a note link
+- ~C-c n c~ (~vulpea-capture~) capture a new note
+
 -----------------
 
 * Supported Palettes
