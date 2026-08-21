@@ -57,6 +57,34 @@ maak full-install-emacs-config
 
 If you don't want to use Maak, you can just look at ~maak.scm~ to look at installation procedure, and copy relevant files.
 
+** Installing without affecting an existing Emacs configuration
+
+The commands above install into ~~/.emacs.d/~. Do not run them if you want to
+preserve another Emacs configuration. The following commands install Heks into
+an isolated directory instead:
+
+#+begin_src shell
+mkdir -p ~/experiments
+cd ~/experiments
+git clone https://github.com/ryeonho/heks-emacs.git heks-emacs
+mkdir -p heks-emacs-config
+cp heks-emacs/src/init.el heks-emacs/src/early-init.el heks-emacs-config/
+cp -r heks-emacs/src/modules heks-emacs-config/
+cp -r heks-emacs/src/snippets heks-emacs-config/
+
+/path/to/emacs -Q \\
+  --init-directory ~/experiments/heks-emacs-config \\
+  --daemon=heks
+
+/path/to/emacsclient -s heks -c
+#+end_src
+
+This keeps the Heks configuration, packages, native-compilation cache, and
+state separate from ~~/.emacs.d/~. Use the same Emacs binary and matching
+~emacsclient~ for both commands. The ~full-install-emacs-config~ task is
+intentionally not suitable for isolated installation because it deletes and
+recreates ~~/.emacs.d/~.
+
 -----------------------------------
 
 You can customize heks-emacs with these variables.
