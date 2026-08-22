@@ -97,6 +97,12 @@
 
   (add-to-list 'eglot-server-programs '(markdown-mode . ("marksman")))
 
+  ;; Mixed HTML buffers must use the HTML language server.  Otherwise Eglot
+  ;; can select the TypeScript server via the `html-mode' parent and report
+  ;; the whole HTML document as invalid TypeScript/JSX.
+  (add-to-list 'eglot-server-programs
+               '(mhtml-ts-mode . ("vscode-html-language-server" "--stdio")))
+
   (setq-default eglot-workspace-configuration
                 '(
                   :metals ( :autoImportBuild "all"
