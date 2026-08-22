@@ -41,11 +41,11 @@
   "The name of the Emacs theme to use, acording to HEKS-EMACS palette."
   :type 'symbol)
 
-(defcustom heks-emacs-font-mono "IBM Plex Mono"
+(defcustom heks-emacs-font-mono "BlexMono Nerd Font Mono"
   "The font family to use for monospaced fonts."
   :type 'string)
 
-(defcustom heks-emacs-font-sans "IBM Plex Sans"
+(defcustom heks-emacs-font-sans "BlexMono Nerd Font"
   "The font family to use for sans-serif fonts."
   :type 'string)
 

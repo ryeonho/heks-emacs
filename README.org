@@ -91,8 +91,8 @@ You can customize heks-emacs with these variables.
 
 Feel free to ~setopt~ these:
 #+begin_src elisp
-(setopt heks-emacs-font-mono "IBM Plex Mono"
-          heks-emacs-font-sans "IBM Plex Sans"
+(setopt heks-emacs-font-mono "BlexMono Nerd Font Mono"
+          heks-emacs-font-sans "BlexMono Nerd Font"
           heks-emacs-font-serif "IBM Plex Serif"
           heks-emacs-theme 'modus-vivendi
           heks-emacs-clone-dir "~/Hacking/heks-emacs"
