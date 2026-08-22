@@ -214,7 +214,7 @@
    '(read-only t cursor-intangible t face minibuffer-prompt))
   :config
   ;; --- UI & Visual Tweaks ---
-  (setq-default line-spacing 6
+  (setq-default line-spacing 2
                 pgtk-wait-for-event-timeout 0 ; Fixes input lag on Wayland/PGTK builds
                 electric-indent-inhibit t)
 
