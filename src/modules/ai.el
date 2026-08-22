@@ -35,6 +35,22 @@
 (use-package eca
   :ensure t)
 
+;; Agent Shell with Hermes ACP.
+(use-package agent-shell
+  :ensure t
+  :commands agent-shell-hermes-start-agent
+  :config
+  ;; Avoid system-sleep/logind warnings on this host.
+  (setq agent-shell-inhibit-system-sleep nil
+        agent-shell-show-config-icons t))
+
+(use-package shell-maker
+  :ensure t)
+
+(with-eval-after-load 'agent-shell-hermes
+  (setq agent-shell-hermes-acp-command
+        (list (or (executable-find "hermes") "hermes") "acp")))
+
 (provide 'heks-emacs/ai)
 
 ;;; ai.el ends here
