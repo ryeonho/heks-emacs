@@ -165,7 +165,8 @@
                         :background 'unspecified)))
 
 (with-eval-after-load 'compile
-  (fancy-compilation-mode))
+  (when (fboundp 'fancy-compilation-mode)
+    (fancy-compilation-mode)))
 
 ;; Provides a library for making HTTP requests from Emacs Lisp.
 (use-package request

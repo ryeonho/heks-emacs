@@ -85,11 +85,11 @@
 According to size, color and font family"
     (interactive)
     (set-face-attribute 'default nil
-                        :height (round (tekengrootte-mk-font-size 105))
+                        :height 105
                         :font heks-emacs-font-mono)
 
     (set-face-attribute 'fixed-pitch nil
-                        :height (round (tekengrootte-mk-font-size 105))
+                        :height 105
                         :font heks-emacs-font-mono)
 
     (set-face-attribute 'variable-pitch nil
